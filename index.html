@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gym Five Fingers Ushuaia | Elite Training</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&display=swap');
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #050507;
+            color: #cbd5e1;
+        }
+
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 8px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: #050507;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #1e40af;
+            border-radius: 10px;
+        }
+
+        .tab-content {
+            display: none;
+        }
+        .tab-content.active {
+            display: block;
+            animation: fadeInUp 0.5s ease-out;
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .glass-card {
+            background: rgba(12, 12, 14, 0.8);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .contact-pill {
+            transition: all 0.3s ease;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .contact-pill:hover {
+            background: rgba(255, 255, 255, 0.1);
+            transform: translateY(-2px);
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col md:flex-row">
+
+    <!-- Botón WhatsApp Flotante -->
+    <a href="https://wa.me/5492901494780" target="_blank" class="fixed bottom-6 right-6 z-50 bg-[#25D366] text-white p-4 rounded-full shadow-2xl hover:scale-110 transition-all border-4 border-white/10 flex items-center justify-center">
+        <i class="fab fa-whatsapp text-3xl"></i>
+    </a>
+
+    <!-- Sidebar -->
+    <aside class="w-full md:w-80 bg-[#0c0c0e] border-r border-white/5 p-8 flex flex-col shrink-0 md:sticky md:top-0 md:h-screen overflow-y-auto custom-scrollbar">
+        <div class="mb-10">
+            <div class="flex items-center gap-3 mb-2">
+                <div class="bg-blue-600 p-2 rounded-lg">
+                    <i class="fas fa-fire text-white text-xl"></i>
+                </div>
+                <h1 class="text-2xl font-black text-white italic uppercase tracking-tighter leading-none">FIVE FINGERS</h1>
+            </div>
+            <p class="text-[10px] text-blue-500 font-black uppercase tracking-[0.3em] pl-1">USHUAIA ELITE GYM</p>
+        </div>
+
+        <!-- CONTACTO DESTACADO EN SIDEBAR -->
+        <div class="mb-10 space-y-3">
+            <p class="text-[9px] font-black text-slate-500 uppercase tracking-widest px-1 mb-2">Contacto Directo</p>
+            
+            <!-- WhatsApp Visible -->
+            <a href="https://wa.me/5492901494780" target="_blank" class="contact-pill flex items-center gap-4 bg-[#25D366]/10 p-4 rounded-2xl border-[#25D366]/30">
+                <div class="bg-[#25D366] p-2 rounded-lg">
+                    <i class="fab fa-whatsapp text-white text-sm"></i>
+                </div>
+                <div class="flex flex-col">
+                    <span class="text-[10px] font-black text-[#25D366] uppercase">WhatsApp</span>
+                    <span class="text-white font-black">2901 49-4780</span>
+                </div>
+            </a>
+
+            <!-- Instagram Visible -->
+            <a href="https://www.instagram.com/five.fingers.ushuaia" target="_blank" class="contact-pill flex items-center gap-4 bg-gradient-to-tr from-[#f9ce34]/10 via-[#ee2a7b]/10 to-[#6228d7]/10 p-4 rounded-2xl border-[#ee2a7b]/30">
+                <div class="bg-gradient-to-tr from-[#f9ce34] via-[#ee2a7b] to-[#6228d7] p-2 rounded-lg">
+                    <i class="fab fa-instagram text-white text-sm"></i>
+                </div>
+                <div class="flex flex-col">
+                    <span class="text-[10px] font-black text-[#ee2a7b] uppercase">Instagram</span>
+                    <span class="text-white font-black">@five.fingers.ushuaia</span>
+                </div>
+            </a>
+
+            <!-- Google Maps Visible -->
+            <a href="https://www.google.com/maps/dir/?api=1&destination=-54.8062,-68.3185" target="_blank" class="contact-pill flex items-center gap-4 bg-blue-600/10 p-4 rounded-2xl border-blue-600/30">
+                <div class="bg-blue-600 p-2 rounded-lg">
+                    <i class="fas fa-map-marker-alt text-white text-sm"></i>
+                </div>
+                <div class="flex flex-col">
+                    <span class="text-[10px] font-black text-blue-500 uppercase">Ubicación</span>
+                    <span class="text-white font-bold text-xs">Ramón Cortez 578</span>
+                </div>
+            </a>
+        </div>
+
+        <!-- Navegación -->
+        <nav class="flex-1 space-y-3 mb-10">
+            <button onclick="showTab('clases')" id="btn-clases" class="nav-btn w-full flex items-center gap-4 px-6 py-4 rounded-xl transition-all text-xs font-black uppercase tracking-widest bg-blue-600 text-white shadow-xl">
+                <i class="fas fa-th-large"></i> Disciplinas
+            </button>
+            <button onclick="showTab('tienda')" id="btn-tienda" class="nav-btn w-full flex items-center gap-4 px-6 py-4 rounded-xl transition-all text-xs font-black uppercase tracking-widest text-slate-500 hover:bg-white/5 hover:text-white">
+                <i class="fas fa-shopping-bag"></i> Tienda Oficial
+            </button>
+            <button onclick="showTab('contacto')" id="btn-contacto" class="nav-btn w-full flex items-center gap-4 px-6 py-4 rounded-xl transition-all text-xs font-black uppercase tracking-widest text-slate-500 hover:bg-white/5 hover:text-white">
+                <i class="fas fa-id-card"></i> Inscripciones
+            </button>
+        </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="flex-1 p-6 lg:p-12 overflow-y-visible">
+        
+        <!-- Header -->
+        <div class="mb-12 flex flex-col lg:flex-row justify-between items-start lg:items-center gap-8 border-b border-white/5 pb-10">
+            <div>
+                <h2 id="main-title" class="text-5xl font-black text-white italic tracking-tighter uppercase leading-none mb-2">FUERZA PURA</h2>
+                <p id="main-subtitle" class="text-slate-500 font-bold uppercase tracking-[0.2em] text-xs italic">Centro de alto rendimiento en el fin del mundo</p>
+            </div>
+            
+            <div id="admin-controls" class="hidden flex items-center gap-3 bg-white/5 p-2 rounded-2xl border border-white/10">
+                <button onclick="toggleAdmin()" id="btn-toggle-admin" class="flex items-center gap-2 px-4 py-2 rounded-xl text-[10px] font-black uppercase tracking-widest transition-all text-slate-400 hover:text-white">
+                    <i class="fas fa-cog"></i> Panel Admin
+                </button>
+                <button onclick="openModal()" id="btn-add-prod" class="hidden bg-blue-600 text-white p-2 px-3 rounded-xl hover:bg-blue-500">
+                    <i class="fas fa-plus"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- CONTENIDO: CLASES -->
+        <section id="clases" class="tab-content active mb-20">
+            <div class="grid grid-cols-1 xl:grid-cols-2 gap-10">
+                <!-- Musculación -->
+                <div class="glass-card border-blue-600 border-opacity-20 rounded-[3rem] overflow-hidden group hover:border-opacity-100 transition-all duration-500">
+                    <div class="relative h-64 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1541534741688-6078c6bfb5c5?auto=format&fit=crop&q=80&w=800" class="w-full h-full object-cover grayscale opacity-60 group-hover:opacity-100 group-hover:grayscale-0 transition-all duration-700">
+                        <div class="absolute inset-0 bg-gradient-to-t from-[#0c0c0e] to-transparent"></div>
+                        <div class="absolute bottom-6 left-10"><h4 class="text-4xl font-black text-white italic uppercase leading-none">Musculación</h4></div>
+                    </div>
+                    <div class="p-10">
+                        <p class="text-slate-400 text-lg mb-8">Entrenamiento de fuerza de alto nivel con máquinas de última generación.</p>
+                        <button onclick="showTab('contacto')" class="w-full py-5 bg-white/5 text-white text-[11px] font-black uppercase tracking-widest rounded-2xl hover:bg-white hover:text-black border border-white/10 transition-all">Inscribirse</button>
+                    </div>
+                </div>
+
+                <!-- Kick Boxing -->
+                <div class="glass-card border-red-600 border-opacity-20 rounded-[3rem] overflow-hidden group hover:border-opacity-100 transition-all duration-500">
+                    <div class="relative h-64 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1552072805-2a9039d00e57?auto=format&fit=crop&q=80&w=800" class="w-full h-full object-cover grayscale opacity-60 group-hover:opacity-100 group-hover:grayscale-0 transition-all duration-700">
+                        <div class="absolute inset-0 bg-gradient-to-t from-[#0c0c0e] to-transparent"></div>
+                        <div class="absolute bottom-6 left-10"><h4 class="text-4xl font-black text-white italic uppercase leading-none">Kick Boxing</h4></div>
+                    </div>
+                    <div class="p-10">
+                        <p class="text-slate-400 text-lg mb-8">Combate dinámico, técnica y potencia. Ideal para mejorar resistencia.</p>
+                        <button onclick="showTab('contacto')" class="w-full py-5 bg-white/5 text-white text-[11px] font-black uppercase tracking-widest rounded-2xl hover:bg-white hover:text-black border border-white/10 transition-all">Ver Horarios</button>
+                    </div>
+                </div>
+
+                <!-- Tiro al Blanco (NUEVA) -->
+                <div class="glass-card border-emerald-600 border-opacity-20 rounded-[3rem] overflow-hidden group hover:border-opacity-100 transition-all duration-500">
+                    <div class="relative h-64 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1595246140625-573b715d11dc?auto=format&fit=crop&q=80&w=800" class="w-full h-full object-cover grayscale opacity-60 group-hover:opacity-100 group-hover:grayscale-0 transition-all duration-700">
+                        <div class="absolute inset-0 bg-gradient-to-t from-[#0c0c0e] to-transparent"></div>
+                        <div class="absolute bottom-6 left-10"><h4 class="text-4xl font-black text-white italic uppercase leading-none">Tiro al Blanco</h4></div>
+                    </div>
+                    <div class="p-10">
+                        <p class="text-slate-400 text-lg mb-8">Disciplina de precisión, enfoque y control mental en ambiente controlado.</p>
+                        <button onclick="showTab('contacto')" class="w-full py-5 bg-white/5 text-white text-[11px] font-black uppercase tracking-widest rounded-2xl hover:bg-white hover:text-black border border-white/10 transition-all">Consultar Cursos</button>
+                    </div>
+                </div>
+
+                <!-- Krav Maga -->
+                <div class="glass-card border-zinc-500 border-opacity-20 rounded-[3rem] overflow-hidden group hover:border-opacity-100 transition-all duration-500">
+                    <div class="relative h-64 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1590518603846-bc210d7f2662?auto=format&fit=crop&q=80&w=800" class="w-full h-full object-cover grayscale opacity-60 group-hover:opacity-100 group-hover:grayscale-0 transition-all duration-700">
+                        <div class="absolute inset-0 bg-gradient-to-t from-[#0c0c0e] to-transparent"></div>
+                        <div class="absolute bottom-6 left-10"><h4 class="text-4xl font-black text-white italic uppercase leading-none">Krav Maga</h4></div>
+                    </div>
+                    <div class="p-10">
+                        <p class="text-slate-400 text-lg mb-8">Sistema oficial de defensa personal. Eficacia pura para situaciones reales.</p>
+                        <button onclick="showTab('contacto')" class="w-full py-5 bg-white/5 text-white text-[11px] font-black uppercase tracking-widest rounded-2xl hover:bg-white hover:text-black border border-white/10 transition-all">Solicitar Info</button>
+                    </div>
+                </div>
+
+                <!-- Boxeo & Funcional -->
+                <div class="glass-card border-orange-600 border-opacity-20 rounded-[3rem] overflow-hidden group hover:border-opacity-100 transition-all duration-500">
+                    <div class="relative h-64 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1549719386-74dfcbf7dbed?auto=format&fit=crop&q=80&w=800" class="w-full h-full object-cover grayscale opacity-60 group-hover:opacity-100 group-hover:grayscale-0 transition-all duration-700">
+                        <div class="absolute inset-0 bg-gradient-to-t from-[#0c0c0e] to-transparent"></div>
+                        <div class="absolute bottom-6 left-10"><h4 class="text-4xl font-black text-white italic uppercase leading-none">Funcional Boxing</h4></div>
+                    </div>
+                    <div class="p-10">
+                        <p class="text-slate-400 text-lg mb-8">Entrenamiento de alta intensidad y técnica de boxeo para un cuerpo atlético.</p>
+                        <button onclick="showTab('contacto')" class="w-full py-5 bg-white/5 text-white text-[11px] font-black uppercase tracking-widest rounded-2xl hover:bg-white hover:text-black border border-white/10 transition-all">Ver Planes</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CONTENIDO: TIENDA -->
+        <section id="tienda" class="tab-content mb-20">
+            <div id="admin-banner" class="hidden mb-8 bg-blue-600/10 border border-blue-600/30 p-6 rounded-3xl flex items-center gap-4">
+                <i class="fas fa-info-circle text-blue-500 text-xl"></i>
+                <p class="text-sm font-bold text-blue-100 uppercase italic">Modo edición activo.</p>
+            </div>
+            <div id="contenedor-productos" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-8">
+                <!-- Los productos se cargan vía JS -->
+            </div>
+        </section>
+
+        <!-- CONTENIDO: CONTACTO -->
+        <section id="contacto" class="tab-content mb-20">
+            <div class="max-w-5xl bg-[#0c0c0e] rounded-[4rem] border border-white/5 overflow-hidden flex flex-col lg:flex-row shadow-2xl mx-auto">
+                <div class="lg:w-1/2 p-12 flex flex-col justify-center">
+                    <h3 class="text-5xl font-black text-white italic uppercase mb-6 leading-none">Sumate hoy</h3>
+                    <p class="text-slate-400 text-lg mb-8 italic font-bold">Five Fingers Ushuaia - El Gimnasio más completo de la ciudad.</p>
+                    
+                    <div class="space-y-6">
+                        <a href="https://wa.me/5492901494780" target="_blank" class="flex items-center gap-5 p-4 bg-white/5 rounded-3xl hover:bg-white/10 transition-all border border-white/5">
+                            <div class="bg-[#25D366] p-4 rounded-2xl shadow-lg shadow-[#25D366]/20">
+                                <i class="fab fa-whatsapp text-white text-2xl"></i>
+                            </div>
+                            <div>
+                                <p class="text-[10px] font-black text-slate-500 uppercase tracking-widest">Atención por WhatsApp</p>
+                                <p class="text-xl font-black text-white italic">2901 49-4780</p>
+                            </div>
+                        </a>
+
+                        <a href="https://www.google.com/maps/dir/?api=1&destination=-54.8062,-68.3185" target="_blank" class="flex items-center gap-5 p-4 bg-white/5 rounded-3xl hover:bg-white/10 transition-all border border-white/5">
+                            <div class="bg-blue-600 p-4 rounded-2xl shadow-lg shadow-blue-600/20">
+                                <i class="fas fa-map-marked-alt text-white text-2xl"></i>
+                            </div>
+                            <div>
+                                <p class="text-[10px] font-black text-slate-500 uppercase tracking-widest">Nuestra Ubicación</p>
+                                <p class="text-xl font-black text-white italic">Ramón Cortez 578</p>
+                            </div>
+                        </a>
+
+                        <a href="https://www.instagram.com/five.fingers.ushuaia" target="_blank" class="flex items-center gap-5 p-4 bg-white/5 rounded-3xl hover:bg-white/10 transition-all border border-white/5">
+                            <div class="bg-gradient-to-tr from-[#f9ce34] via-[#ee2a7b] to-[#6228d7] p-4 rounded-2xl shadow-lg shadow-[#ee2a7b]/20">
+                                <i class="fab fa-instagram text-white text-2xl"></i>
+                            </div>
+                            <div>
+                                <p class="text-[10px] font-black text-slate-500 uppercase tracking-widest">Seguinos</p>
+                                <p class="text-xl font-black text-white italic">@five.fingers.ushuaia</p>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+                <div class="lg:w-1/2 bg-white/5 p-12 border-l border-white/5">
+                    <form onsubmit="handleContact(event)" class="space-y-6">
+                        <p class="text-sm font-black text-blue-500 uppercase tracking-[0.2em] mb-4">Envianos un mensaje directo</p>
+                        <input id="form-nombre" required type="text" placeholder="NOMBRE COMPLETO" class="w-full bg-black border border-white/10 rounded-2xl px-6 py-5 text-sm text-white outline-none focus:border-blue-600 font-bold uppercase transition-all">
+                        <select id="form-interes" class="w-full bg-black border border-white/10 rounded-2xl px-6 py-5 text-sm text-white outline-none focus:border-blue-600 font-bold uppercase appearance-none cursor-pointer">
+                            <option>Musculación</option>
+                            <option>Kick Boxing</option>
+                            <option>Krav Maga</option>
+                            <option>Boxeo</option>
+                            <option>Funcional Training</option>
+                            <option>Tiro al Blanco</option>
+                            <option>Compra de Productos</option>
+                        </select>
+                        <button type="submit" class="w-full py-6 bg-blue-600 text-white font-black text-xs uppercase tracking-[0.3em] rounded-2xl hover:bg-blue-500 shadow-xl shadow-blue-600/20 transition-all active:scale-95">
+                            ENVIAR A WHATSAPP
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Modal Admin -->
+    <div id="modal-admin" class="fixed inset-0 z-[100] hidden items-center justify-center p-6 bg-black/80 backdrop-blur-sm">
+        <div class="bg-[#0c0c0e] w-full max-w-xl rounded-[3rem] border border-white/10 p-10 relative shadow-2xl">
+            <button onclick="closeModal()" class="absolute top-8 right-8 text-slate-500 hover:text-white">
+                <i class="fas fa-times text-2xl"></i>
+            </button>
+            <h3 class="text-3xl font-black text-white italic uppercase mb-8">Nuevo Producto</h3>
+            <form onsubmit="addProduct(event)" class="space-y-4">
+                <input id="new-name" required type="text" placeholder="NOMBRE" class="w-full bg-black border border-white/10 rounded-2xl px-5 py-4 text-white font-bold uppercase">
+                <input id="new-price" required type="text" placeholder="PRECIO" class="w-full bg-black border border-white/10 rounded-2xl px-5 py-4 text-white font-bold">
+                <input id="new-img" type="text" placeholder="URL DE IMAGEN" class="w-full bg-black border border-white/10 rounded-2xl px-5 py-4 text-white">
+                <select id="new-cat" class="w-full bg-black border border-white/10 rounded-2xl px-5 py-4 text-white font-bold">
+                    <option>Combate</option>
+                    <option>Indumentaria</option>
+                    <option>Suplementos</option>
+                    <option>Accesorios</option>
+                </select>
+                <textarea id="new-desc" placeholder="DESCRIPCIÓN" class="w-full bg-black border border-white/10 rounded-2xl px-5 py-4 text-white h-24"></textarea>
+                <button type="submit" class="w-full py-5 bg-blue-600 text-white font-black uppercase rounded-2xl hover:bg-blue-500">PUBLICAR</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // Inventario de Tienda
+        let inventario = [
+            { id: 1, name: "Guantes Elite Pro", price: "$52.500", category: "Combate", img: "https://images.unsplash.com/photo-1552072047-54966ce2f645?auto=format&fit=crop&q=80&w=500", desc: "Cuero genuino, máximo soporte para muñeca." },
+            { id: 2, name: "Tibiales Muay Thai", price: "$34.000", category: "Combate", img: "https://images.unsplash.com/photo-1599058917232-d750c18590e6?auto=format&fit=crop&q=80&w=500", desc: "Triple capa de protección. Ultra livianos." },
+            { id: 3, name: "Vendas Pro 4.5m (Negras)", price: "$6.800", category: "Combate", img: "https://images.unsplash.com/photo-1583473848882-f9a5bb7ff2ee?auto=format&fit=crop&q=80&w=500", desc: "Vendas semi-elásticas para protección de nudillos y muñeca." },
+            { id: 9, name: "Vendas Pro 4.5m (Rojas)", price: "$6.800", category: "Combate", img: "https://images.unsplash.com/photo-1595078475328-1ab05d0a6a0e?auto=format&fit=crop&q=80&w=500", desc: "Vendas de alta resistencia para entrenamiento intenso." },
+            { id: 10, name: "Protector Bucal Doble", price: "$4.500", category: "Combate", img: "https://images.unsplash.com/photo-1599059021750-82716ae2b661?auto=format&fit=crop&q=80&w=500", desc: "Gel moldeable para ajuste perfecto y máxima seguridad." },
+            { id: 11, name: "Cabezal de Protección Pro", price: "$28.000", category: "Combate", img: "https://images.unsplash.com/photo-1591117207239-788cd420128a?auto=format&fit=crop&q=80&w=500", desc: "Protección 360 grados con visibilidad optimizada." },
+            { id: 4, name: "Remera FF Dry-Fit", price: "$19.500", category: "Indumentaria", img: "https://images.unsplash.com/photo-1521572267360-ee0c2909d518?auto=format&fit=crop&q=80&w=500", desc: "Tela respirable de alta calidad." },
+            { id: 5, name: "Short Combat", price: "$24.000", category: "Indumentaria", img: "https://images.unsplash.com/photo-1511874139420-91775735f1f9?auto=format&fit=crop&q=80&w=500", desc: "Corte tailandés para máxima movilidad." },
+            { id: 6, name: "Creatina Monohidrato", price: "$38.000", category: "Suplementos", img: "https://images.unsplash.com/photo-1593092438192-d6dec09e8633?auto=format&fit=crop&q=80&w=500", desc: "Aumento de fuerza y explosividad." },
+            { id: 7, name: "Whey Protein Isolate", price: "$42.000", category: "Suplementos", img: "https://images.unsplash.com/photo-1579722820308-d74e571900a9?auto=format&fit=crop&q=80&w=500", desc: "25g de proteína por servicio." },
+            { id: 8, name: "Bolsa de Boxeo 1.5m", price: "$75.000", category: "Accesorios", img: "https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&q=80&w=500", desc: "Lona reforzada, incluye cadenas." }
+        ];
+
+        let adminMode = false;
+
+        function showTab(tabId) {
+            document.querySelectorAll('.tab-content').forEach(tab => tab.classList.remove('active'));
+            document.querySelectorAll('.nav-btn').forEach(btn => btn.className = 'nav-btn w-full flex items-center gap-4 px-6 py-4 rounded-xl transition-all text-xs font-black uppercase tracking-widest text-slate-500 hover:bg-white/5 hover:text-white');
+            
+            document.getElementById(tabId).classList.add('active');
+            document.getElementById('btn-' + tabId).className = 'nav-btn w-full flex items-center gap-4 px-6 py-4 rounded-xl transition-all text-xs font-black uppercase tracking-widest bg-blue-600 text-white shadow-xl';
+
+            const titles = { 'clases': 'FUERZA PURA', 'tienda': 'EQUIPAMIENTO ELITE', 'contacto': 'INSCRIPCIONES' };
+            const subtitles = { 'clases': 'Disciplinas: Musculación, Combate y más', 'tienda': 'Venta de equipo profesional de combate', 'contacto': 'Unite a Five Fingers Ushuaia' };
+            
+            document.getElementById('main-title').innerText = titles[tabId];
+            document.getElementById('main-subtitle').innerText = subtitles[tabId];
+
+            if (tabId === 'tienda') {
+                document.getElementById('admin-controls').classList.remove('hidden');
+                renderProducts();
+            } else {
+                document.getElementById('admin-controls').classList.add('hidden');
+            }
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function renderProducts() {
+            const container = document.getElementById('contenedor-productos');
+            container.innerHTML = '';
+            inventario.forEach(prod => {
+                const card = document.createElement('div');
+                card.className = 'glass-card p-5 rounded-[2.5rem] flex flex-col group relative overflow-hidden transition-all hover:border-blue-600/30';
+                card.innerHTML = `
+                    ${adminMode ? `<button onclick="deleteProduct(${prod.id})" class="absolute top-8 right-8 z-10 bg-red-600 text-white p-3 rounded-xl hover:bg-red-500"><i class="fas fa-trash"></i></button>` : ''}
+                    <div class="relative aspect-square rounded-[2rem] overflow-hidden mb-6 bg-zinc-900">
+                        <img src="${prod.img}" class="w-full h-full object-cover opacity-60 grayscale group-hover:opacity-100 group-hover:grayscale-0 transition-all duration-500">
+                        <div class="absolute top-5 left-5 bg-blue-600 text-white text-[9px] font-black px-4 py-1.5 rounded-full uppercase tracking-widest">${prod.category}</div>
+                    </div>
+                    <div class="px-3 flex-1 flex flex-col">
+                        <h4 class="text-xl font-black text-white uppercase mb-2">${prod.name}</h4>
+                        <p class="text-xs text-slate-500 mb-6 flex-1">${prod.desc}</p>
+                        <div class="flex items-center justify-between pt-6 border-t border-white/5">
+                            <div class="flex flex-col">
+                                <span class="text-[10px] font-black text-slate-500 uppercase">Precio</span>
+                                <span class="text-2xl font-black text-blue-400 italic">${prod.price}</span>
+                            </div>
+                            ${!adminMode ? `<button onclick="buyProduct('${prod.name}')" class="bg-white text-black p-5 rounded-2xl hover:bg-blue-600 hover:text-white transition-all shadow-xl"><i class="fas fa-shopping-cart text-xl"></i></button>` : ''}
+                        </div>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        function toggleAdmin() {
+            adminMode = !adminMode;
+            const btn = document.getElementById('btn-toggle-admin');
+            const addBtn = document.getElementById('btn-add-prod');
+            const banner = document.getElementById('admin-banner');
+            if (adminMode) {
+                btn.classList.add('bg-red-600', 'text-white');
+                addBtn.classList.remove('hidden');
+                banner.classList.remove('hidden');
+            } else {
+                btn.classList.remove('bg-red-600', 'text-white');
+                addBtn.classList.add('hidden');
+                banner.classList.add('hidden');
+            }
+            renderProducts();
+        }
+
+        function openModal() { document.getElementById('modal-admin').style.display = 'flex'; }
+        function closeModal() { document.getElementById('modal-admin').style.display = 'none'; }
+
+        function addProduct(e) {
+            e.preventDefault();
+            const newProd = {
+                id: Date.now(),
+                name: document.getElementById('new-name').value,
+                price: document.getElementById('new-price').value,
+                category: document.getElementById('new-cat').value,
+                img: document.getElementById('new-img').value || "https://images.unsplash.com/photo-1594498653385-d5172c532c00?auto=format&fit=crop&q=80&w=400",
+                desc: document.getElementById('new-desc').value
+            };
+            inventario.unshift(newProd);
+            closeModal();
+            renderProducts();
+            e.target.reset();
+        }
+
+        function deleteProduct(id) {
+            inventario = inventario.filter(p => p.id !== id);
+            renderProducts();
+        }
+
+        function buyProduct(name) {
+            const msg = `Hola! Estoy interesado en el producto: ${name}. ¿Tienen stock?`;
+            window.open(`https://wa.me/5492901494780?text=${encodeURIComponent(msg)}`, '_blank');
+        }
+
+        function handleContact(e) {
+            e.preventDefault();
+            const nombre = document.getElementById('form-nombre').value;
+            const interes = document.getElementById('form-interes').value;
+            const msg = `Hola! Soy ${nombre}. Me gustaría recibir info sobre ${interes} en Five Fingers Ushuaia.`;
+            window.open(`https://wa.me/5492901494780?text=${encodeURIComponent(msg)}`, '_blank');
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            if (document.getElementById('tienda').classList.contains('active')) {
+                renderProducts();
+            }
+        });
+    </script>
+</body>
+</html>
